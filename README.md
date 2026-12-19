@@ -1,6 +1,6 @@
 # @grml/lib-template
 
-A template for an ESM TypeScript library: strict `tsc` to `dist/`, ESLint,
+A template for an ESM TypeScript library: strict `tsc` (TypeScript 7) to `dist/`, Biome,
 TypeDoc, commitlint, git-cliff and lefthook.
 
 Bun comes first: it is the package manager (`bun.lock`; there is no
@@ -11,7 +11,7 @@ the same tests run under both.
 
 - **Bun** (version pinned by `packageManager` in `package.json`): CI runs lint,
   typecheck, tests, build and docs on Linux, macOS and Windows.
-- **Node 22 and 24** (`.nvmrc` pins 24): CI runs the tests on Linux, plus a
+- **Node 26 LTS** (`.nvmrc` pins 26): CI runs the tests on Linux, plus a
   pack check.
 
 Library code may only use what both runtimes have: `node:*` modules and web
@@ -53,3 +53,10 @@ Commits follow Conventional Commits and `./release.sh v1.2.0` cuts a release;
 [black-garden-ants](https://github.com/Smiduweorc/black-garden-ants) explains
 both. This copy of `release.sh` is older than the one there and takes only an
 explicit version.
+
+## TypeScript 7
+
+`tsc` is TypeScript 7 (the native compiler), installed as `typescript7`. The
+`typescript` name points at `@typescript/typescript6` because TypeDoc still
+loads the TypeScript 6 JavaScript API, which TypeScript 7 does not ship. Drop
+the alias once TypeDoc supports TypeScript 7.
