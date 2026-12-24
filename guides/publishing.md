@@ -5,12 +5,13 @@ npm signs in through trusted publishing (OIDC), so there is no `NPM_TOKEN`
 secret, and the version gets a provenance statement. A staged version stays
 private until you approve it with 2FA.
 
-The workflow ships commented out. Uncomment it once `package.json` has the
-real name, then do the setup below once per package.
+The workflow ships as `publish.yml.example`, which GitHub ignores. Rename it
+to `publish.yml` once `package.json` has the real name, then do the setup
+below once per package.
 
 ## Setup
 
-Uncomment `publish.yml` and push it to the default branch. GitHub only lets
+Rename `publish.yml.example` to `publish.yml` and push it to the default branch. GitHub only lets
 you start a workflow that is on the default branch.
 
 Create the `npm` environment the workflow runs in:

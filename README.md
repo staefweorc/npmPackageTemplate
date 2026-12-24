@@ -46,7 +46,7 @@ tests cannot see. It skips Node when Node is not installed, except in CI.
    `tests/greet.test.ts`. Tests go under `tests/` as `*.test.ts`.
 
 The tasks are the scripts in `package.json`. Only `dist/` is published. The
-publish workflow ships commented out; [guides/publishing.md](guides/publishing.md)
+publish workflow ships disabled; [guides/publishing.md](guides/publishing.md)
 covers turning it on and the npm trust setup.
 
 Commits follow Conventional Commits and `./release.sh v1.2.0` cuts a release;
